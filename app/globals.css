@@ -1,0 +1,68 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&display=swap');
+@import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import 'remixicon/fonts/remixicon.css';
+
+:root {
+  --primary-color: #0d011a;
+  --black-color: #000;
+  --white-color: #fff;
+
+  --Unbounded: "Unbounded", sans-serif;
+  --Merienda: "Merienda", cursive;
+
+  --transition-regular: 0.3s;
+  --transition-slow: 0.6s;
+
+  --brand-gradient: linear-gradient(
+    135deg,
+    #F39A3D,
+    #492014,
+    #6B2FA0,
+    #3B1F5E
+  );
+}
+@layer utilities {
+  .text-brand-gradient {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.Unbounded {
+  font-family: var(--Unbounded);
+}
+
+.Merienda {
+  font-family: var(--Merienda);
+}
+
+body {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+
+/* Navbar */
+
+.menu-link a {
+  font-weight: 600;
+  transition: var(--transition-regular);
+}
+.fixed-nav{
+  animation: Anim-fixed var(--transition-slow) forwards linear;
+  box-shadow: 0 2px 10px rgba(131, 131, 131, 0.6);
+}
+
+@keyframes Anim-fixed {
+  0%{
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  100%{
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
